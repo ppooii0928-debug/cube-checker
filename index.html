@@ -373,12 +373,99 @@
 
     .quick-chip:active { background: var(--surface-2); }
 
+    /* 試算回饋點數 */
+    .calc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+
+    .calc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .calc-header span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .calc-body {
+      display: none;
+      margin-top: 12px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .calc-body.open { display: flex; }
+
+    .calc-body input {
+      flex: 1;
+      height: 42px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .calc-result {
+      font-size: 16px;
+      font-weight: 800;
+      color: #facc15;
+      white-space: nowrap;
+      min-width: 84px;
+      text-align: right;
+    }
+
+    .feedback-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .feedback-btn {
+      border: 1px solid rgba(255,255,255,0.16);
+      background: var(--surface-2);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     footer {
       margin-top: 22px;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
-      text-align: center;
+      text-align: left;
       line-height: 1.6;
+      padding: 0 2px;
+    }
+
+    footer a {
+      color: #60a5fa;
+      text-decoration: none;
     }
 
     /* 底部固定雙按鈕 */
@@ -465,9 +552,31 @@
       <div class="quick-list" id="quickList"></div>
     </div>
 
+    <div id="calcSection" style="display:none;">
+      <div class="calc-card">
+        <div class="calc-header" id="calcToggle">
+          <div>試算回饋點數</div>
+          <span id="calcLevelHint">點擊展開</span>
+        </div>
+        <div class="calc-body" id="calcBody">
+          <input id="calcAmount" type="number" inputmode="numeric" placeholder="輸入消費金額（元）" />
+          <div class="calc-result" id="calcResult">0 點</div>
+        </div>
+      </div>
+
+      <div class="feedback-row">
+        <span>推薦有誤或權益變動？</span>
+        <button type="button" class="feedback-btn" id="reportBtn">複製回報內容</button>
+      </div>
+    </div>
+
     <footer>
       <div id="metaUpdated"></div>
-      <div>個人自建速查工具・資料僅存於你自己的瀏覽器</div>
+      <div style="margin-top:4px;">
+        <strong>免責聲明：</strong>本工具為個人自建、僅供快速查詢，<strong>非國泰世華官方工具</strong>。實際權益與回饋以
+        <a id="footerOfficialLink" href="#" target="_blank" rel="noopener noreferrer">CUBE 官方權益頁</a>
+        與 CUBE App 公告為準。搜尋完全在你的手機本機完成，不上傳店名或任何個資。
+      </div>
     </footer>
   </div>
 
@@ -503,6 +612,8 @@
     let DATA = null;
     let currentLevel = "level1";
     let topPlanName = "";
+    let topRateValue = 0;
+    let topMerchantName = "";
 
     const bgGlow = document.getElementById("bgGlow");
     const backBtn = document.getElementById("backBtn");
@@ -513,6 +624,14 @@
     const levelPills = document.getElementById("levelPills");
     const quickSection = document.getElementById("quickSection");
     const quickList = document.getElementById("quickList");
+    const calcSection = document.getElementById("calcSection");
+    const calcToggle = document.getElementById("calcToggle");
+    const calcBody = document.getElementById("calcBody");
+    const calcAmount = document.getElementById("calcAmount");
+    const calcResult = document.getElementById("calcResult");
+    const calcLevelHint = document.getElementById("calcLevelHint");
+    const reportBtn = document.getElementById("reportBtn");
+    const footerOfficialLink = document.getElementById("footerOfficialLink");
     const metaUpdated = document.getElementById("metaUpdated");
     const staleBanner = document.getElementById("staleBanner");
     const bottomBar = document.getElementById("bottomBar");
@@ -570,6 +689,7 @@
         backBtn.style.display = "none";
         searchForm.style.display = "flex";
         quickSection.style.display = "block";
+        calcSection.style.display = "none";
         bottomBar.classList.remove("show");
         headerTitle.textContent = "CUBE 方案速查";
         bgGlow.style.background = "radial-gradient(ellipse at top, #0f766e 0%, transparent 70%)";
@@ -588,6 +708,7 @@
       const matches = matchMerchants(q);
       if (matches.length === 0) {
         quickSection.style.display = "block";
+        calcSection.style.display = "none";
         bottomBar.classList.remove("show");
         bgGlow.style.background = "radial-gradient(ellipse at top, #4b5563 0%, transparent 70%)";
         resultsEl.innerHTML = `
@@ -609,6 +730,11 @@
       const pays = PAY_HINTS[top.category] || ["依官網公告方式付款"];
 
       topPlanName = topPlan.name;
+      topRateValue = isNone ? 0 : topRate;
+      topMerchantName = top.name;
+      calcSection.style.display = "block";
+      calcLevelHint.textContent = `${DATA.levels[currentLevel].label}（${isNone ? "0" : topRateText}%）`;
+      updateCalc();
       bgGlow.style.background = `radial-gradient(ellipse at top, ${theme.glow} 0%, transparent 72%)`;
       officialBtn.style.background = theme.btnBg;
       bottomBar.classList.add("show");
@@ -704,6 +830,7 @@
       updateLevelUI();
 
       metaUpdated.textContent = `資料更新日期：${DATA.lastUpdated}`;
+      footerOfficialLink.href = DATA.officialUrl;
       checkStale(DATA.lastUpdated);
 
       ["7-11", "全家", "家樂福", "IKEA", "ChatGPT", "Claude", "新光三越", "健保", "電信費"].forEach(label => {
@@ -747,6 +874,34 @@
         setTimeout(() => { copyBtn.textContent = "複製方案名稱"; }, 1400);
       } catch {
         copyBtn.textContent = topPlanName;
+      }
+    });
+
+    function updateCalc() {
+      const amt = parseFloat(calcAmount.value);
+      if (!amt || amt <= 0) {
+        calcResult.textContent = "0 點";
+        return;
+      }
+      const pts = Math.floor(amt * (topRateValue / 100));
+      calcResult.textContent = `約 ${pts.toLocaleString()} 點`;
+    }
+
+    calcToggle.addEventListener("click", () => {
+      const open = calcBody.classList.toggle("open");
+      if (open) calcAmount.focus();
+    });
+
+    calcAmount.addEventListener("input", updateCalc);
+
+    reportBtn.addEventListener("click", async () => {
+      const text = `CUBE 方案速查回報｜店家：${topMerchantName}｜目前顯示：${topPlanName}（${topRateValue}%）｜資料日期：${DATA?.lastUpdated || ""}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        reportBtn.textContent = "已複製 ✓";
+        setTimeout(() => { reportBtn.textContent = "複製回報內容"; }, 1400);
+      } catch {
+        reportBtn.textContent = "請手動截圖";
       }
     });
 
