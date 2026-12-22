@@ -452,22 +452,21 @@
 
     .pay-list {
       display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
     }
 
     .pay-item {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
       background: #ffffff;
       color: #111827;
-      border-radius: 14px;
-      padding: 12px 14px;
+      border-radius: 999px;
+      padding: 11px 20px;
       font-size: 16px;
       font-weight: 800;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.14);
     }
 
     .pay-num {
@@ -508,8 +507,9 @@
 
     .hero-footnote {
       font-size: 12px;
-      color: rgba(255, 255, 255, 0.72);
-      line-height: 1.5;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: -6px 4px 16px;
     }
 
     /* 其他結果 */
@@ -995,22 +995,17 @@
 
           <div class="pay-label">${isNone ? "建議做法：" : "付款用："}</div>
           <div class="pay-list">
-            ${pays.map((p, i) => `
-              <div class="pay-item">
-                <span class="pay-num" style="background:${theme.numBg};">${i + 1}</span>
-                <span>${escapeHtml(p)}</span>
-              </div>`).join("")}
+            ${pays.map(p => `<div class="pay-item">${escapeHtml(p)}</div>`).join("")}
           </div>
 
           ${top.warning ? `
-            <div class="notice-box">
+            <div class="notice-box" style="margin-bottom:0;">
               <div class="notice-title">注意事項：</div>
               <p>${escapeHtml(top.warning)}</p>
             </div>` : ""}
-
-          <div class="hero-footnote">
-            每天限切換一次，切換後追溯當日 00:00 起的消費；分期付款僅 0.3%。結果僅供參考，以 CUBE 官方公告為準。
-          </div>
+        </div>
+        <div class="hero-footnote">
+          每天限切換一次，切換後追溯當日 00:00 起的消費；分期付款僅 0.3%。結果僅供參考，以 CUBE 官方公告為準。
         </div>`;
 
       if (matches.length > 1) {
