@@ -990,18 +990,19 @@
     }
 
     function checkStale(dateStr) {
+      const preview = new URLSearchParams(window.location.search).get("previewStale") === "1";
       const dismissKey = `cube_stale_dismissed_${dateStr}`;
-      if (localStorage.getItem(dismissKey) === "1") return;
+      if (!preview && localStorage.getItem(dismissKey) === "1") return;
       const updated = new Date(dateStr);
       if (isNaN(updated.getTime())) return;
-      const days = Math.floor((Date.now() - updated.getTime()) / (1000 * 60 * 60 * 24));
-      if (days > 90) {
+      const days = preview ? 95 : Math.floor((Date.now() - updated.getTime()) / (1000 * 60 * 60 * 24));
+      if (preview || days > 90) {
         staleBanner.innerHTML = `
           <span>提醒：資料距上次更新已 ${days} 天，建議至國泰官網複查最新權益。</span>
           <button type="button" class="stale-dismiss" id="staleDismissBtn">知道了</button>`;
         staleBanner.classList.add("show");
         document.getElementById("staleDismissBtn").addEventListener("click", () => {
-          localStorage.setItem(dismissKey, "1");
+          if (!preview) localStorage.setItem(dismissKey, "1");
           staleBanner.classList.remove("show");
         });
       }
