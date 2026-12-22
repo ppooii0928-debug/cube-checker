@@ -43,7 +43,41 @@
       z-index: 1;
       max-width: 480px;
       margin: 0 auto;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
       padding: calc(14px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom));
+    }
+
+    .home-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px 0 24px;
+    }
+
+    .theme-dots {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .theme-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .theme-dot.active {
+      border-color: #fff;
+      transform: scale(1.14);
     }
 
     /* 頂部列 */
@@ -560,24 +594,32 @@
       </div>
     </header>
 
-    <form class="search-box" id="searchForm">
-      <div class="input-wrap">
-        <input
-          id="searchInput"
-          type="search"
-          placeholder="輸入店名，或貼上拍照辨識文字…"
-          autocomplete="off"
-          enterkeyhint="search"
-        />
-        <button type="button" class="clear-btn" id="clearBtn" aria-label="清除文字">×</button>
+    <div id="homeStage" class="home-stage">
+      <form class="search-box" id="searchForm" style="margin-bottom:0;">
+        <div class="input-wrap">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="輸入店名，或貼上拍照辨識文字…"
+            autocomplete="off"
+            enterkeyhint="search"
+          />
+          <button type="button" class="clear-btn" id="clearBtn" aria-label="清除文字">×</button>
+        </div>
+        <button type="submit">查詢</button>
+      </form>
+      <div class="theme-dots" id="themeDots" aria-label="選擇配色">
+        <button type="button" class="theme-dot" data-theme="blue" style="background:#2563eb;" title="深海藍"></button>
+        <button type="button" class="theme-dot" data-theme="amber" style="background:#ea580c;" title="暖琥珀"></button>
+        <button type="button" class="theme-dot" data-theme="violet" style="background:#7c3aed;" title="煙燻紫"></button>
+        <button type="button" class="theme-dot" data-theme="slate" style="background:#475569;" title="石板灰"></button>
       </div>
-      <button type="submit">查詢</button>
-    </form>
+    </div>
 
     <div class="stale-banner" id="staleBanner"></div>
     <div id="results"></div>
 
-    <div id="quickSection">
+    <div id="quickSection" style="margin-top:auto;padding-top:16px;">
       <div class="section-label">常用快點</div>
       <div class="quick-list" id="quickList"></div>
     </div>
@@ -619,6 +661,13 @@
 
   <script>
     const LEVEL_KEY = "cube_checker_level";
+    const THEME_KEY = "cube_checker_theme";
+    const HOME_THEMES = {
+      blue:   { glow: "#2563eb", grad: "linear-gradient(160deg, #1d4ed8 0%, #1e3a8a 65%, #0f172a 100%)", numBg: "#1e3a8a", btnBg: "#1d4ed8" },
+      amber:  { glow: "#ea580c", grad: "linear-gradient(160deg, #c2410c 0%, #9a3412 65%, #431407 100%)", numBg: "#9a3412", btnBg: "#c2410c" },
+      violet: { glow: "#7c3aed", grad: "linear-gradient(160deg, #6d28d9 0%, #5b21b6 65%, #2e1065 100%)", numBg: "#5b21b6", btnBg: "#6d28d9" },
+      slate:  { glow: "#64748b", grad: "linear-gradient(160deg, #475569 0%, #334155 65%, #0f172a 100%)", numBg: "#334155", btnBg: "#475569" }
+    };
     const PLAN_THEMES = {
       jijingxuan: { grad: "linear-gradient(160deg, #1d4ed8 0%, #1e3a8a 65%, #0f172a 100%)", glow: "#3b82f6", numBg: "#1e3a8a", btnBg: "#1d4ed8" },
       lexiang:    { grad: "linear-gradient(160deg, #c2410c 0%, #9a3412 65%, #431407 100%)", glow: "#f97316", numBg: "#9a3412", btnBg: "#9a3412" },
@@ -641,6 +690,7 @@
 
     let DATA = null;
     let currentLevel = "level1";
+    let currentTheme = "blue";
     let topPlanName = "";
     let topRateValue = 0;
     let topMerchantName = "";
@@ -648,6 +698,8 @@
     const bgGlow = document.getElementById("bgGlow");
     const backBtn = document.getElementById("backBtn");
     const headerTitle = document.getElementById("headerTitle");
+    const homeStage = document.getElementById("homeStage");
+    const themeDots = document.getElementById("themeDots");
     const searchForm = document.getElementById("searchForm");
     const searchInput = document.getElementById("searchInput");
     const clearBtn = document.getElementById("clearBtn");
@@ -716,24 +768,21 @@
 
     function render(query) {
       const q = (query || "").trim();
+      const t = HOME_THEMES[currentTheme] || HOME_THEMES.blue;
       if (!q) {
         backBtn.style.display = "none";
-        searchForm.style.display = "flex";
+        homeStage.style.display = "flex";
         quickSection.style.display = "block";
         calcSection.style.display = "none";
         bottomBar.classList.remove("show");
         headerTitle.textContent = "CUBE 方案速查";
-        bgGlow.style.background = "radial-gradient(ellipse at top, #2563eb 0%, transparent 70%)";
-        resultsEl.innerHTML = `
-          <div class="empty-card">
-            <div class="empty-title">輸入店名，2 秒告訴你切哪個方案</div>
-            <div class="empty-desc">支援簡稱、英文別名，也支援貼上 iOS 拍照辨識出來的整段文字。</div>
-          </div>`;
+        bgGlow.style.background = `radial-gradient(ellipse at top, ${t.glow} 0%, transparent 70%)`;
+        resultsEl.innerHTML = "";
         return;
       }
 
       backBtn.style.display = "inline-flex";
-      searchForm.style.display = "none";
+      homeStage.style.display = "none";
       headerTitle.textContent = q.length > 14 ? q.slice(0, 14) + "…" : q;
 
       const matches = matchMerchants(q);
@@ -757,7 +806,7 @@
       const topRate = getRate(topPlan);
       const topRateText = Number.isInteger(topRate) ? String(topRate) : topRate.toFixed(1);
       const isNone = top.plan === "none";
-      const theme = PLAN_THEMES[top.plan] || PLAN_THEMES.jijingxuan;
+      const theme = isNone ? PLAN_THEMES.none : (HOME_THEMES[currentTheme] || PLAN_THEMES[top.plan] || HOME_THEMES.blue);
       const pays = PAY_HINTS[top.category] || ["依官網公告方式付款"];
 
       topPlanName = topPlan.name;
@@ -854,12 +903,20 @@
       }
     }
 
+    function updateThemeUI() {
+      themeDots.querySelectorAll(".theme-dot").forEach(dot => {
+        dot.classList.toggle("active", dot.dataset.theme === currentTheme);
+      });
+    }
+
     async function init() {
       const res = await fetch("./data.json");
       DATA = await res.json();
 
       currentLevel = localStorage.getItem(LEVEL_KEY) || DATA.defaultLevel || "level1";
+      currentTheme = localStorage.getItem(THEME_KEY) || "blue";
       updateLevelUI();
+      updateThemeUI();
 
       metaUpdated.textContent = `資料更新日期：${DATA.lastUpdated}`;
       footerOfficialLink.href = DATA.officialUrl;
@@ -897,6 +954,15 @@
       e.preventDefault();
       runQuery(searchInput.value);
       searchInput.blur();
+    });
+
+    themeDots.addEventListener("click", e => {
+      const dot = e.target.closest(".theme-dot");
+      if (!dot) return;
+      currentTheme = dot.dataset.theme;
+      localStorage.setItem(THEME_KEY, currentTheme);
+      updateThemeUI();
+      render(searchInput.value);
     });
 
     levelPills.addEventListener("click", e => {
