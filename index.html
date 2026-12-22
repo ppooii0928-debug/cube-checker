@@ -50,7 +50,7 @@
       min-height: 100svh;
       display: flex;
       flex-direction: column;
-      padding: calc(14px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom));
+      padding: calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
     }
 
     .home-stage {
@@ -545,12 +545,14 @@
     }
 
     footer {
-      margin-top: 22px;
+      margin-top: auto;
+      padding-top: 28px;
       font-size: 11.5px;
       color: var(--muted);
       text-align: left;
       line-height: 1.6;
-      padding: 0 2px;
+      padding-left: 2px;
+      padding-right: 2px;
     }
 
     footer a {
@@ -637,15 +639,14 @@
           <button type="button" class="clear-btn" id="clearBtn" aria-label="清除文字">×</button>
         </div>
       </form>
+      <div id="quickSection" style="margin-top:28px;">
+        <div class="section-label" style="margin-top:0;">常用快點</div>
+        <div class="quick-list" id="quickList"></div>
+      </div>
     </div>
 
     <div class="stale-banner" id="staleBanner"></div>
     <div id="results"></div>
-
-    <div id="quickSection" style="margin-top:auto;padding-top:48px;">
-      <div class="section-label">常用快點</div>
-      <div class="quick-list" id="quickList"></div>
-    </div>
 
     <div id="calcSection" style="display:none;">
       <div class="calc-card">
