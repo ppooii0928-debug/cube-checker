@@ -53,6 +53,10 @@
       padding: calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
     }
 
+    .wrap.has-bottom-bar {
+      padding-bottom: calc(112px + env(safe-area-inset-bottom));
+    }
+
     .home-stage {
       flex: 1;
       display: flex;
@@ -787,6 +791,7 @@
     let topRateValue = 0;
     let topMerchantName = "";
 
+    const wrapEl = document.querySelector(".wrap");
     const bgGlow = document.getElementById("bgGlow");
     const backBtn = document.getElementById("backBtn");
     const headerTitle = document.getElementById("headerTitle");
@@ -867,6 +872,7 @@
         quickSection.style.display = "block";
         calcSection.style.display = "none";
         bottomBar.classList.remove("show");
+        wrapEl.classList.remove("has-bottom-bar");
         headerTitle.textContent = "";
         bgGlow.style.background = `radial-gradient(ellipse at top, ${t.glow} 0%, transparent 70%)`;
         const logoSpan = document.querySelector("#homeLogo span");
@@ -886,6 +892,7 @@
         quickSection.style.display = "block";
         calcSection.style.display = "none";
         bottomBar.classList.remove("show");
+        wrapEl.classList.remove("has-bottom-bar");
         bgGlow.style.background = "radial-gradient(ellipse at top, #4b5563 0%, transparent 70%)";
         resultsEl.innerHTML = `
           <div class="empty-card">
@@ -914,6 +921,7 @@
       bgGlow.style.background = `radial-gradient(ellipse at top, ${theme.glow} 0%, transparent 72%)`;
       officialBtn.style.background = theme.btnBg;
       bottomBar.classList.add("show");
+      wrapEl.classList.add("has-bottom-bar");
 
       let html = `
         <div class="hero-card" style="background:${theme.grad};">
