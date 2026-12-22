@@ -1,0 +1,181 @@
+{
+  "lastUpdated": "2026-12-22",
+  "note": "依 2026 年底公開權益資訊整理（含 2027/1/1 IKEA 異動提醒），實際回饋仍以國泰世華 CUBE App 當期公告為準。",
+  "officialUrl": "https://www.cathaybk.com.tw/cathaybk/personal/product/credit-card/cards/cube/",
+  "defaultLevel": "level1",
+  "levels": {
+    "level1": { "label": "Level 1", "rate": 2, "desc": "一般持卡人" },
+    "level2": { "label": "Level 2", "rate": 3, "desc": "持有國泰帳戶／自扣" },
+    "level3": { "label": "Level 3", "rate": 3.3, "desc": "財富管理貴賓" }
+  },
+  "plans": {
+    "jijingxuan": {
+      "name": "集精選",
+      "color": "#0d9488",
+      "bg": "#f0fdfa",
+      "border": "#99f6e4",
+      "fixedRate": 2,
+      "summary": "超商、量販與日常通路（基本 2%）"
+    },
+    "lexiang": {
+      "name": "樂饗購",
+      "color": "#ea580c",
+      "bg": "#fff7ed",
+      "border": "#fed7aa",
+      "useLevelRate": true,
+      "summary": "國內百貨、餐飲、藥妝等指定通路"
+    },
+    "wanshu": {
+      "name": "玩數位",
+      "color": "#2563eb",
+      "bg": "#eff6ff",
+      "border": "#bfdbfe",
+      "useLevelRate": true,
+      "summary": "AI 訂閱、網購平台、影音串流與線上服務"
+    },
+    "quyou": {
+      "name": "趣旅行",
+      "color": "#7c3aed",
+      "bg": "#f5f3ff",
+      "border": "#ddd6fe",
+      "useLevelRate": true,
+      "summary": "海外消費、航空、訂房與台灣高鐵"
+    },
+    "none": {
+      "name": "不建議 CUBE",
+      "color": "#6b7280",
+      "bg": "#f9fafb",
+      "border": "#d1d5db",
+      "fixedRate": 0,
+      "summary": "無指定加碼，多屬規費或排除項目"
+    }
+  },
+  "merchants": [
+    {
+      "name": "7-ELEVEN（統一超商）",
+      "aliases": ["7-11", "711", "seven", "小七", "統一超商", "7-eleven", "icash"],
+      "plan": "jijingxuan",
+      "category": "超商",
+      "warning": "代收、繳費與菸品不計回饋；留意 2027/1/1 後權益方案是否微調，以 App 公告為準。"
+    },
+    {
+      "name": "全家便利商店",
+      "aliases": ["全家", "familymart", "family mart", "fm"],
+      "plan": "jijingxuan",
+      "category": "超商",
+      "warning": "代收、繳費與菸品不計回饋；若透過第三方支付結帳可能影響認定。"
+    },
+    {
+      "name": "家樂福",
+      "aliases": ["家樂福", "carrefour", "家樂福超市"],
+      "plan": "jijingxuan",
+      "category": "大賣場",
+      "warning": "以家樂福實體門市與指定認列為準；部分店中店或美食街櫃位可能不適用。"
+    },
+    {
+      "name": "IKEA 宜家家居",
+      "aliases": ["ikea", "宜家", "宜家家居", "ikea餐廳"],
+      "plan": "jijingxuan",
+      "category": "大賣場",
+      "warning": "重要變動：國泰公告自 2027/1/1 起 IKEA 退出「集精選」加碼，2027 年起可能僅剩一般消費 0.3%。"
+    },
+    {
+      "name": "全聯福利中心",
+      "aliases": ["全聯", "pxpay", "px pay", "全支付"],
+      "plan": "jijingxuan",
+      "category": "超市",
+      "warning": "實體卡、PX Pay 與全支付規則不同，2026 年另有關於「全支付」的權益分類，刷卡前請依支付方式在 App 確認。"
+    },
+    {
+      "name": "ChatGPT / OpenAI",
+      "aliases": ["chatgpt", "openai", "gpt", "plus"],
+      "plan": "wanshu",
+      "category": "AI 訂閱",
+      "warning": "境外外幣請款會收 1.5% 海外交易手續費；Level 1（2%）扣除後實質淨回饋約 0.5%。"
+    },
+    {
+      "name": "Claude / Anthropic",
+      "aliases": ["claude", "anthropic", "claude pro"],
+      "plan": "wanshu",
+      "category": "AI 訂閱",
+      "warning": "境外外幣請款會收 1.5% 海外交易手續費；Level 1（2%）扣除後實質淨回饋約 0.5%。"
+    },
+    {
+      "name": "Gemini / Google AI",
+      "aliases": ["gemini", "google one", "google ai", "google play"],
+      "plan": "wanshu",
+      "category": "AI 訂閱",
+      "warning": "境外外幣請款會收 1.5% 海外交易手續費；Level 1（2%）扣除後實質淨回饋約 0.5%。"
+    },
+    {
+      "name": "Perplexity / Cursor / Notion",
+      "aliases": ["perplexity", "cursor", "notion", "canva"],
+      "plan": "wanshu",
+      "category": "AI 訂閱",
+      "warning": "境外外幣請款會收 1.5% 海外交易手續費；Level 1（2%）扣除後實質淨回饋約 0.5%。"
+    },
+    {
+      "name": "momo 購物網",
+      "aliases": ["momo", "富邦媒體", "momo購物"],
+      "plan": "wanshu",
+      "category": "網購",
+      "warning": "建議直接刷卡結帳，若走第三方支付可能影響指定通路認定。"
+    },
+    {
+      "name": "PChome 24h",
+      "aliases": ["pchome", "pc home", "24h購物"],
+      "plan": "wanshu",
+      "category": "網購",
+      "warning": "建議直接刷卡結帳，避免第三方跳轉影響認定。"
+    },
+    {
+      "name": "蝦皮購物",
+      "aliases": ["蝦皮", "shopee", "蝦皮商城"],
+      "plan": "wanshu",
+      "category": "網購",
+      "warning": "留意是否排除特定儲值、票券或分期交易。"
+    },
+    {
+      "name": "新光三越",
+      "aliases": ["新光", "新光三越", "skm", "shin kong"],
+      "plan": "lexiang",
+      "category": "百貨",
+      "warning": "百貨內部分獨立收銀櫃位、超市或餐飲可能認定不同。"
+    },
+    {
+      "name": "遠東 SOGO 百貨",
+      "aliases": ["sogo", "遠東sogo", "忠孝sogo", "復興sogo"],
+      "plan": "lexiang",
+      "category": "百貨",
+      "warning": "百貨內部分獨立收銀櫃位或專櫃可能認定不同。"
+    },
+    {
+      "name": "遠東百貨",
+      "aliases": ["遠百", "遠東百貨", "megacity", "mega city", "板橋大遠百", "竹北遠百"],
+      "plan": "lexiang",
+      "category": "百貨",
+      "warning": "百貨內部分獨立收銀櫃位或餐飲可能認定不同。"
+    },
+    {
+      "name": "台灣高鐵",
+      "aliases": ["高鐵", "thsr", "台灣高鐵"],
+      "plan": "quyou",
+      "category": "交通",
+      "warning": "以官網／App 購票或車站臨櫃交易為準。"
+    },
+    {
+      "name": "健保費",
+      "aliases": ["健保", "健保費", "全民健保", "衛福部"],
+      "plan": "none",
+      "category": "規費繳納",
+      "warning": "屬政府規費／非一般消費，CUBE 卡無指定加碼且多數情況無回饋，建議改用其他繳費有回饋的卡或行動支付。"
+    },
+    {
+      "name": "電信費（電話費）",
+      "aliases": ["電信", "電信費", "電話費", "手機費", "中華電信", "台灣大哥大", "遠傳"],
+      "plan": "none",
+      "category": "電信繳費",
+      "warning": "官網／App 直刷或設定自動代扣繳不在 CUBE 指定加碼方案內，建議改用其他電信回饋卡。"
+    }
+  ]
+}

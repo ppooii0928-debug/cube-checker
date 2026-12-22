@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CUBE 方案速查</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
+      --accent: #0f766e;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .level-pills {
+      display: inline-flex;
+      background: #e5e7eb;
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .level-pills button {
+      border: 0;
+      background: transparent;
+      color: #374151;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .level-pills button.active {
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    .search-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .search-box input {
+      flex: 1;
+      height: 46px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      font-size: 16px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    .search-box button {
+      height: 46px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--text);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .stale-banner {
+      display: none;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 13px;
+    }
+
+    .query-echo {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 10px 2px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    /* 第一層：最大、最醒目 */
+    .result-hero {
+      border-width: 1.5px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .plan-name {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .rate {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .rate span {
+      font-size: 18px;
+      font-weight: 700;
+      margin-left: 1px;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: #374151;
+      margin-bottom: 14px;
+    }
+
+    /* 第二層：避雷提醒 */
+    .warning-box {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    /* 第三層：店家標籤與分類 */
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #f3f4f6;
+      color: #374151;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .reminder-bar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+      color: #374151;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .empty-card {
+      text-align: center;
+      padding: 28px 18px;
+    }
+
+    .empty-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .empty-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .quick-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .quick-chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #374151;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .quick-chip:active { background: #f3f4f6; }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin: 16px 0 8px 2px;
+    }
+
+    footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">CUBE 方案速查</div>
+      <div class="level-pills" id="levelPills" role="tablist" aria-label="權益等級">
+        <button data-level="level1">L1</button>
+        <button data-level="level2">L2</button>
+        <button data-level="level3">L3</button>
+      </div>
+    </header>
+
+    <form class="search-box" id="searchForm">
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="輸入店名，或貼上拍照辨識文字…"
+        autocomplete="off"
+        enterkeyhint="search"
+      />
+      <button type="submit">查詢</button>
+    </form>
+
+    <div class="stale-banner" id="staleBanner"></div>
+    <div id="results"></div>
+
+    <div class="section-label">常用快點</div>
+    <div class="quick-list" id="quickList"></div>
+
+    <footer>
+      <div id="metaUpdated"></div>
+      <div>此為個人自建速查原型，刷卡前仍請確認國泰 App 已切換對應方案。</div>
+      <a id="officialLink" href="#" target="_blank" rel="noopener noreferrer">查看國泰世華 CUBE 官方權益 →</a>
+    </footer>
+  </div>
+
+  <script>
+    const LEVEL_KEY = "cube_checker_level";
+    let DATA = null;
+    let currentLevel = "level2";
+
+    const searchInput = document.getElementById("searchInput");
+    const resultsEl = document.getElementById("results");
+    const levelPills = document.getElementById("levelPills");
+    const quickList = document.getElementById("quickList");
+    const metaUpdated = document.getElementById("metaUpdated");
+    const officialLink = document.getElementById("officialLink");
+    const staleBanner = document.getElementById("staleBanner");
+
+    function normalize(str) {
+      return (str || "")
+        .toLowerCase()
+        .replace(/[\s\-_（）()·・,，.。!！?？]/g, "");
+    }
+
+    function getRate(plan) {
+      if (typeof plan.fixedRate === "number") return plan.fixedRate;
+      const lvl = DATA.levels[currentLevel] || DATA.levels.level2;
+      return lvl.rate;
+    }
+
+    function matchMerchants(rawQuery) {
+      const q = (rawQuery || "").trim();
+      if (!q) return [];
+      const nq = normalize(q);
+
+      const scored = [];
+      for (const m of DATA.merchants) {
+        const terms = [m.name, ...(m.aliases || [])];
+        let bestScore = 0;
+
+        for (const t of terms) {
+          const nt = normalize(t);
+          if (!nt) continue;
+          // 1. 完全相等（最高）
+          if (nq === nt) {
+            bestScore = Math.max(bestScore, 100);
+          }
+          // 2. 拍照雜訊文字包含已知品牌關鍵字（如「24H 統一超商 7-ELEVEN」）
+          else if (nq.includes(nt) && nt.length >= 2) {
+            bestScore = Math.max(bestScore, 80 + Math.min(nt.length, 15));
+          }
+          // 3. 使用者只輸入短關鍵字（如「超商」或「7-」）
+          else if (nt.includes(nq) && nq.length >= 2) {
+            bestScore = Math.max(bestScore, 60);
+          }
+        }
+
+        if (bestScore > 0) {
+          scored.push({ merchant: m, score: bestScore });
+        }
+      }
+
+      scored.sort((a, b) => b.score - a.score);
+      return scored.map(s => s.merchant);
+    }
+
+    function render(query) {
+      const q = (query || "").trim();
+      if (!q) {
+        resultsEl.innerHTML = `
+          <div class="card empty-card">
+            <div class="empty-title">準備好就可以查</div>
+            <div class="empty-desc">支援簡稱、英文別名，也支援貼上 iOS 拍照辨識出來的整段文字。</div>
+          </div>`;
+        return;
+      }
+
+      const matches = matchMerchants(q);
+      if (matches.length === 0) {
+        resultsEl.innerHTML = `
+          <p class="query-echo">查詢：「${escapeHtml(q)}」</p>
+          <div class="card empty-card">
+            <div class="empty-title">清單尚無此店家</div>
+            <div class="empty-desc">可能僅為一般消費（0.3%），或尚未加入你的 <code>data.json</code>。</div>
+            <a href="${DATA.officialUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;font-size:14px;">前往國泰官網確認 →</a>
+          </div>`;
+        return;
+      }
+
+      let html = `<p class="query-echo">查詢：「${escapeHtml(q)}」・找到 ${matches.length} 筆</p>`;
+      matches.forEach((m, idx) => {
+        const plan = DATA.plans[m.plan];
+        const rate = getRate(plan);
+        const rateText = Number.isInteger(rate) ? String(rate) : rate.toFixed(1);
+        const isTop = idx === 0;
+        const isNone = m.plan === "none";
+        html += `
+          <div class="card ${isTop ? "result-hero" : ""}" style="${isTop ? `background:${plan.bg};border-color:${plan.border};` : ""}">
+            <div class="hero-top">
+              <div class="plan-name" style="color:${plan.color};">${escapeHtml(plan.name)}</div>
+              <div class="rate" style="color:${plan.color};">${isNone ? "0" : rateText}<span>%</span></div>
+            </div>
+            <div class="hero-sub">命中店家：<strong>${escapeHtml(m.name)}</strong></div>
+            ${m.warning ? `<div class="warning-box">⚠️ ${escapeHtml(m.warning)}</div>` : ""}
+            <div class="meta-row">
+              <span class="tag">${escapeHtml(m.category)}</span>
+              <span>${escapeHtml(plan.summary)}</span>
+            </div>
+            ${isTop ? `
+              <div class="reminder-bar">
+                <span>${isNone ? "建議改用其他信用卡或繳費方式" : `確認已切換為「<strong>${escapeHtml(plan.name)}</strong>」再刷`}</span>
+                <span>${escapeHtml(DATA.levels[currentLevel].label)}</span>
+              </div>` : ""}
+          </div>`;
+      });
+
+      resultsEl.innerHTML = html;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateLevelUI() {
+      levelPills.querySelectorAll("button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.level === currentLevel);
+      });
+    }
+
+    function runQuery(q, pushUrl = true) {
+      searchInput.value = q;
+      if (pushUrl) {
+        const url = new URL(window.location.href);
+        if (q.trim()) url.searchParams.set("q", q.trim());
+        else url.searchParams.delete("q");
+        window.history.replaceState({}, "", url);
+      }
+      render(q);
+    }
+
+    function checkStale(dateStr) {
+      const updated = new Date(dateStr);
+      if (isNaN(updated.getTime())) return;
+      const days = Math.floor((Date.now() - updated.getTime()) / (1000 * 60 * 60 * 24));
+      if (days > 90) {
+        staleBanner.style.display = "block";
+        staleBanner.textContent = `提醒：此份資料距上次更新已 ${days} 天，建議先至國泰官網確認最新季度權益。`;
+      }
+    }
+
+    async function init() {
+      const res = await fetch("./data.json");
+      DATA = await res.json();
+
+      currentLevel = localStorage.getItem(LEVEL_KEY) || DATA.defaultLevel || "level2";
+      updateLevelUI();
+
+      metaUpdated.textContent = `資料更新日期：${DATA.lastUpdated}（測試範例版）`;
+      officialLink.href = DATA.officialUrl;
+      checkStale(DATA.lastUpdated);
+
+      // 快點範例按鈕
+      ["7-11", "全家", "家樂福", "IKEA", "ChatGPT", "Claude", "新光三越", "健保", "電信費"].forEach(label => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quick-chip";
+        btn.textContent = label;
+        btn.addEventListener("click", () => runQuery(label));
+        quickList.appendChild(btn);
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get("q") || "";
+      runQuery(q, false);
+    }
+
+    document.getElementById("searchForm").addEventListener("submit", e => {
+      e.preventDefault();
+      runQuery(searchInput.value);
+      searchInput.blur();
+    });
+
+    levelPills.addEventListener("click", e => {
+      const btn = e.target.closest("button[data-level]");
+      if (!btn) return;
+      currentLevel = btn.dataset.level;
+      localStorage.setItem(LEVEL_KEY, currentLevel);
+      updateLevelUI();
+      render(searchInput.value);
+    });
+
+    init();
+  </script>
+</body>
+</html>
