@@ -938,7 +938,8 @@
       DATA = await res.json();
 
       currentLevel = localStorage.getItem(LEVEL_KEY) || DATA.defaultLevel || "level1";
-      currentTheme = localStorage.getItem(THEME_KEY) || "cathay";
+      currentTheme = "cathay";
+      localStorage.removeItem(THEME_KEY);
       updateLevelUI();
       updateThemeUI();
 
