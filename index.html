@@ -54,7 +54,20 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 40px 0 24px;
+      padding: 64px 0 60px;
+    }
+
+    .home-logo {
+      text-align: center;
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #fff;
+      margin: 0 0 24px;
+    }
+
+    .home-logo span {
+      color: #058F44;
     }
 
     .theme-dots {
@@ -164,14 +177,26 @@
 
     .search-box input {
       width: 100%;
-      height: 48px;
-      padding: 0 38px 0 16px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: var(--surface);
+      height: 52px;
+      padding: 0 42px 0 20px;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 999px;
+      background: #20242a;
       font-size: 16px;
       color: #fff;
       outline: none;
+    }
+
+    .search-box button[type="submit"] {
+      height: 52px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 999px;
+      background: #058F44;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .clear-btn {
@@ -595,12 +620,13 @@
     </header>
 
     <div id="homeStage" class="home-stage">
+      <div class="home-logo" id="homeLogo"><span>CUBE</span> 方案速查</div>
       <form class="search-box" id="searchForm" style="margin-bottom:0;">
         <div class="input-wrap">
           <input
             id="searchInput"
             type="search"
-            placeholder="輸入店名，或貼上拍照辨識文字…"
+            placeholder="輸入店名或貼上拍照文字…"
             autocomplete="off"
             enterkeyhint="search"
           />
@@ -608,18 +634,12 @@
         </div>
         <button type="submit">查詢</button>
       </form>
-      <div class="theme-dots" id="themeDots" aria-label="選擇配色">
-        <button type="button" class="theme-dot" data-theme="blue" style="background:#2563eb;" title="深海藍"></button>
-        <button type="button" class="theme-dot" data-theme="amber" style="background:#ea580c;" title="暖琥珀"></button>
-        <button type="button" class="theme-dot" data-theme="violet" style="background:#7c3aed;" title="煙燻紫"></button>
-        <button type="button" class="theme-dot" data-theme="slate" style="background:#475569;" title="石板灰"></button>
-      </div>
     </div>
 
     <div class="stale-banner" id="staleBanner"></div>
     <div id="results"></div>
 
-    <div id="quickSection" style="margin-top:auto;padding-top:16px;">
+    <div id="quickSection" style="margin-top:auto;padding-top:48px;">
       <div class="section-label">常用快點</div>
       <div class="quick-list" id="quickList"></div>
     </div>
@@ -663,10 +683,10 @@
     const LEVEL_KEY = "cube_checker_level";
     const THEME_KEY = "cube_checker_theme";
     const HOME_THEMES = {
-      blue:   { glow: "#2563eb", grad: "linear-gradient(160deg, #1d4ed8 0%, #1e3a8a 65%, #0f172a 100%)", numBg: "#1e3a8a", btnBg: "#1d4ed8" },
-      amber:  { glow: "#ea580c", grad: "linear-gradient(160deg, #c2410c 0%, #9a3412 65%, #431407 100%)", numBg: "#9a3412", btnBg: "#c2410c" },
-      violet: { glow: "#7c3aed", grad: "linear-gradient(160deg, #6d28d9 0%, #5b21b6 65%, #2e1065 100%)", numBg: "#5b21b6", btnBg: "#6d28d9" },
-      slate:  { glow: "#64748b", grad: "linear-gradient(160deg, #475569 0%, #334155 65%, #0f172a 100%)", numBg: "#334155", btnBg: "#475569" }
+      cathay: { glow: "#058F44", grad: "linear-gradient(160deg, #058F44 0%, #046c33 65%, #023d1d 100%)", numBg: "#046c33", btnBg: "#058F44", accent: "#058F44" },
+      blue:   { glow: "#2563eb", grad: "linear-gradient(160deg, #1d4ed8 0%, #1e3a8a 65%, #0f172a 100%)", numBg: "#1e3a8a", btnBg: "#1d4ed8", accent: "#3b82f6" },
+      amber:  { glow: "#ea580c", grad: "linear-gradient(160deg, #c2410c 0%, #9a3412 65%, #431407 100%)", numBg: "#9a3412", btnBg: "#c2410c", accent: "#f97316" },
+      slate:  { glow: "#64748b", grad: "linear-gradient(160deg, #475569 0%, #334155 65%, #0f172a 100%)", numBg: "#334155", btnBg: "#475569", accent: "#94a3b8" }
     };
     const PLAN_THEMES = {
       jijingxuan: { grad: "linear-gradient(160deg, #1d4ed8 0%, #1e3a8a 65%, #0f172a 100%)", glow: "#3b82f6", numBg: "#1e3a8a", btnBg: "#1d4ed8" },
@@ -690,7 +710,7 @@
 
     let DATA = null;
     let currentLevel = "level1";
-    let currentTheme = "blue";
+    let currentTheme = "cathay";
     let topPlanName = "";
     let topRateValue = 0;
     let topMerchantName = "";
@@ -768,15 +788,19 @@
 
     function render(query) {
       const q = (query || "").trim();
-      const t = HOME_THEMES[currentTheme] || HOME_THEMES.blue;
+      const t = HOME_THEMES[currentTheme] || HOME_THEMES.cathay;
       if (!q) {
         backBtn.style.display = "none";
         homeStage.style.display = "flex";
         quickSection.style.display = "block";
         calcSection.style.display = "none";
         bottomBar.classList.remove("show");
-        headerTitle.textContent = "CUBE 方案速查";
+        headerTitle.textContent = "";
         bgGlow.style.background = `radial-gradient(ellipse at top, ${t.glow} 0%, transparent 70%)`;
+        const logoSpan = document.querySelector("#homeLogo span");
+        if (logoSpan) logoSpan.style.color = t.accent;
+        const submitBtn = document.querySelector('#searchForm button[type="submit"]');
+        if (submitBtn) submitBtn.style.background = t.accent;
         resultsEl.innerHTML = "";
         return;
       }
@@ -903,18 +927,14 @@
       }
     }
 
-    function updateThemeUI() {
-      themeDots.querySelectorAll(".theme-dot").forEach(dot => {
-        dot.classList.toggle("active", dot.dataset.theme === currentTheme);
-      });
-    }
+    function updateThemeUI() {}
 
     async function init() {
       const res = await fetch("./data.json");
       DATA = await res.json();
 
       currentLevel = localStorage.getItem(LEVEL_KEY) || DATA.defaultLevel || "level1";
-      currentTheme = localStorage.getItem(THEME_KEY) || "blue";
+      currentTheme = localStorage.getItem(THEME_KEY) || "cathay";
       updateLevelUI();
       updateThemeUI();
 
@@ -954,15 +974,6 @@
       e.preventDefault();
       runQuery(searchInput.value);
       searchInput.blur();
-    });
-
-    themeDots.addEventListener("click", e => {
-      const dot = e.target.closest(".theme-dot");
-      if (!dot) return;
-      currentTheme = dot.dataset.theme;
-      localStorage.setItem(THEME_KEY, currentTheme);
-      updateThemeUI();
-      render(searchInput.value);
     });
 
     levelPills.addEventListener("click", e => {
