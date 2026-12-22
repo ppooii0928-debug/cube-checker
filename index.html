@@ -249,13 +249,30 @@
 
     .stale-banner {
       display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       margin-bottom: 14px;
-      padding: 10px 14px;
+      padding: 10px 12px 10px 14px;
       border-radius: 12px;
       background: rgba(250, 204, 21, 0.14);
       border: 1px solid rgba(250, 204, 21, 0.35);
       color: #fde68a;
       font-size: 13px;
+    }
+
+    .stale-banner.show { display: flex; }
+
+    .stale-dismiss {
+      flex-shrink: 0;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      background: rgba(250, 204, 21, 0.2);
+      color: #fef08a;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
     }
 
     /* 中央主角卡片 */
@@ -973,12 +990,20 @@
     }
 
     function checkStale(dateStr) {
+      const dismissKey = `cube_stale_dismissed_${dateStr}`;
+      if (localStorage.getItem(dismissKey) === "1") return;
       const updated = new Date(dateStr);
       if (isNaN(updated.getTime())) return;
       const days = Math.floor((Date.now() - updated.getTime()) / (1000 * 60 * 60 * 24));
       if (days > 90) {
-        staleBanner.style.display = "block";
-        staleBanner.textContent = `提醒：資料距上次更新已 ${days} 天，建議至國泰官網複查最新權益。`;
+        staleBanner.innerHTML = `
+          <span>提醒：資料距上次更新已 ${days} 天，建議至國泰官網複查最新權益。</span>
+          <button type="button" class="stale-dismiss" id="staleDismissBtn">知道了</button>`;
+        staleBanner.classList.add("show");
+        document.getElementById("staleDismissBtn").addEventListener("click", () => {
+          localStorage.setItem(dismissKey, "1");
+          staleBanner.classList.remove("show");
+        });
       }
     }
 
