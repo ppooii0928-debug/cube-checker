@@ -314,6 +314,14 @@
       line-height: 1.15;
     }
 
+    .plan-spring {
+      display: inline-grid;
+      grid-template-columns: auto 0fr auto;
+      align-items: baseline;
+      vertical-align: bottom;
+      animation: spring-spread 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s forwards;
+    }
+
     .bracket-l, .bracket-r {
       display: inline-block;
     }
@@ -322,17 +330,22 @@
       display: inline-block;
       overflow: hidden;
       white-space: nowrap;
-      vertical-align: bottom;
       color: #fef08a;
-      max-width: 0;
       opacity: 0;
-      animation: plan-unfold 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+      transform: scale(0.84);
+      transform-origin: center;
+      animation: plan-unfold 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s forwards;
+    }
+
+    @keyframes spring-spread {
+      0%   { grid-template-columns: auto 0fr auto; }
+      100% { grid-template-columns: auto 1fr auto; }
     }
 
     @keyframes plan-unfold {
-      0%   { max-width: 0; opacity: 0; }
-      30%  { opacity: 1; }
-      100% { max-width: 6em; opacity: 1; }
+      0%   { opacity: 0; transform: scale(0.84); }
+      35%  { opacity: 1; }
+      100% { opacity: 1; transform: scale(1); }
     }
 
     .rate-badge {
@@ -950,7 +963,7 @@
             <span>${isNone ? "這筆刷卡提醒" : "今天切這個方案"}</span>
           </div>
           <div class="hero-title-row">
-            <div class="hero-plan">${isNone ? escapeHtml(topPlan.name) : `切<span class="bracket-l">「</span><span class="plan-reveal">${escapeHtml(topPlan.name)}</span><span class="bracket-r">」</span>`}</div>
+            <div class="hero-plan">${isNone ? escapeHtml(topPlan.name) : `切<span class="plan-spring"><span class="bracket-l">「</span><span class="plan-reveal">${escapeHtml(topPlan.name)}</span><span class="bracket-r">」</span></span>`}</div>
             <div class="rate-badge ${isNone ? "is-none" : ""}">${isNone ? "0" : topRateText}%</div>
           </div>
           <div class="hero-merchant">${escapeHtml(top.name)}</div>
