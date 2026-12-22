@@ -203,14 +203,20 @@
       cursor: pointer;
     }
 
+    .search-box input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
+    }
+
     .clear-btn {
       position: absolute;
-      right: 10px;
+      right: 12px;
       width: 24px;
       height: 24px;
       border: 0;
       border-radius: 999px;
-      background: rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.18);
       color: #fff;
       font-size: 15px;
       line-height: 1;
@@ -229,7 +235,7 @@
       background: var(--surface-2);
     }
 
-    .search-box button {
+    .search-box button[type="submit"] {
       height: 48px;
       padding: 0 18px;
       border: 0;
