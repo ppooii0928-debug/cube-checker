@@ -121,10 +121,17 @@
       margin-bottom: 16px;
     }
 
-    .search-box input {
+    .input-wrap {
+      position: relative;
       flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box input {
+      width: 100%;
       height: 48px;
-      padding: 0 16px;
+      padding: 0 38px 0 16px;
       border: 1px solid var(--border);
       border-radius: 14px;
       background: var(--surface);
@@ -132,6 +139,26 @@
       color: #fff;
       outline: none;
     }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      width: 24px;
+      height: 24px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      font-size: 15px;
+      line-height: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .clear-btn.show { display: inline-flex; }
 
     .search-box input::placeholder { color: #6b7280; }
     .search-box input:focus {
@@ -534,13 +561,16 @@
     </header>
 
     <form class="search-box" id="searchForm">
-      <input
-        id="searchInput"
-        type="search"
-        placeholder="輸入店名，或貼上拍照辨識文字…"
-        autocomplete="off"
-        enterkeyhint="search"
-      />
+      <div class="input-wrap">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="輸入店名，或貼上拍照辨識文字…"
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+        <button type="button" class="clear-btn" id="clearBtn" aria-label="清除文字">×</button>
+      </div>
       <button type="submit">查詢</button>
     </form>
 
@@ -620,6 +650,7 @@
     const headerTitle = document.getElementById("headerTitle");
     const searchForm = document.getElementById("searchForm");
     const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearBtn");
     const resultsEl = document.getElementById("results");
     const levelPills = document.getElementById("levelPills");
     const quickSection = document.getElementById("quickSection");
@@ -803,6 +834,7 @@
 
     function runQuery(q, pushUrl = true) {
       searchInput.value = q;
+      clearBtn.classList.toggle("show", q.length > 0);
       if (pushUrl) {
         const url = new URL(window.location.href);
         if (q.trim()) url.searchParams.set("q", q.trim());
@@ -848,6 +880,16 @@
 
     backBtn.addEventListener("click", () => {
       runQuery("");
+      searchInput.focus();
+    });
+
+    searchInput.addEventListener("input", () => {
+      clearBtn.classList.toggle("show", searchInput.value.length > 0);
+    });
+
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      clearBtn.classList.remove("show");
       searchInput.focus();
     });
 
