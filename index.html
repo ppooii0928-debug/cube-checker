@@ -33,7 +33,7 @@
       height: 280px;
       pointer-events: none;
       opacity: 0.45;
-      background: radial-gradient(ellipse at top, #0f766e 0%, transparent 70%);
+      background: radial-gradient(ellipse at top, #2563eb 0%, transparent 70%);
       transition: background 0.3s ease;
       z-index: 0;
     }
@@ -535,9 +535,9 @@
     }
 
     .btn-primary {
-      background: #065f46;
+      background: #1d4ed8;
       color: #fff;
-      border: 1px solid rgba(52, 211, 153, 0.55);
+      border: 1px solid rgba(96, 165, 250, 0.55);
     }
 
     .btn-secondary:active, .btn-primary:active {
@@ -620,10 +620,10 @@
   <script>
     const LEVEL_KEY = "cube_checker_level";
     const PLAN_THEMES = {
-      jijingxuan: { grad: "linear-gradient(160deg, #065f46 0%, #064e3b 65%, #022c22 100%)", glow: "#10b981", numBg: "#065f46", btnBg: "#065f46" },
+      jijingxuan: { grad: "linear-gradient(160deg, #1d4ed8 0%, #1e3a8a 65%, #0f172a 100%)", glow: "#3b82f6", numBg: "#1e3a8a", btnBg: "#1d4ed8" },
       lexiang:    { grad: "linear-gradient(160deg, #c2410c 0%, #9a3412 65%, #431407 100%)", glow: "#f97316", numBg: "#9a3412", btnBg: "#9a3412" },
-      wanshu:     { grad: "linear-gradient(160deg, #1d4ed8 0%, #1e3a8a 65%, #172554 100%)", glow: "#3b82f6", numBg: "#1e3a8a", btnBg: "#1e40af" },
-      quyou:      { grad: "linear-gradient(160deg, #6d28d9 0%, #5b21b6 65%, #2e1065 100%)", glow: "#8b5cf6", numBg: "#5b21b6", btnBg: "#5b21b6" },
+      wanshu:     { grad: "linear-gradient(160deg, #4338ca 0%, #312e81 65%, #1e1b4b 100%)", glow: "#6366f1", numBg: "#312e81", btnBg: "#4338ca" },
+      quyou:      { grad: "linear-gradient(160deg, #7e22ce 0%, #581c87 65%, #2e1065 100%)", glow: "#a855f7", numBg: "#581c87", btnBg: "#6b21a8" },
       none:       { grad: "linear-gradient(160deg, #4b5563 0%, #374151 65%, #1f2937 100%)", glow: "#6b7280", numBg: "#374151", btnBg: "#374151" }
     };
 
@@ -723,7 +723,7 @@
         calcSection.style.display = "none";
         bottomBar.classList.remove("show");
         headerTitle.textContent = "CUBE 方案速查";
-        bgGlow.style.background = "radial-gradient(ellipse at top, #0f766e 0%, transparent 70%)";
+        bgGlow.style.background = "radial-gradient(ellipse at top, #2563eb 0%, transparent 70%)";
         resultsEl.innerHTML = `
           <div class="empty-card">
             <div class="empty-title">輸入店名，2 秒告訴你切哪個方案</div>
