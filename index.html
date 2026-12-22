@@ -302,7 +302,7 @@
       box-shadow: 0 4px 14px rgba(250, 204, 21, 0.35);
       animation:
         badge-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both,
-        badge-float 2.6s ease-in-out 0.6s infinite;
+        badge-bounce-loop 3.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.7s infinite;
       transform-origin: center;
     }
 
@@ -338,9 +338,11 @@
       100% { opacity: 1; transform: scale(1) rotate(0deg); }
     }
 
-    @keyframes badge-float {
-      0%, 100% { transform: scale(1) translateY(0); }
-      50%      { transform: scale(1.055) translateY(-1.5px); }
+    @keyframes badge-bounce-loop {
+      0%, 76%, 100% { transform: scale(1) rotate(0deg); }
+      82%           { transform: scale(1.16) rotate(-5deg); }
+      88%           { transform: scale(0.96) rotate(4deg); }
+      94%           { transform: scale(1.06) rotate(-2deg); }
     }
 
     @keyframes badge-shine {
