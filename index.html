@@ -809,11 +809,6 @@
           <div class="calc-result" id="calcResult">0 點</div>
         </div>
       </div>
-
-      <div class="feedback-row">
-        <span>推薦有誤或權益變動？</span>
-        <button type="button" class="feedback-btn" id="reportBtn">複製回報內容</button>
-      </div>
     </div>
 
     <footer>
@@ -1182,17 +1177,6 @@
     });
 
     calcAmount.addEventListener("input", updateCalc);
-
-    reportBtn.addEventListener("click", async () => {
-      const text = `CUBE 方案速查回報｜店家：${topMerchantName}｜目前顯示：${topPlanName}（${topRateValue}%）｜資料日期：${DATA?.lastUpdated || ""}`;
-      try {
-        await navigator.clipboard.writeText(text);
-        reportBtn.textContent = "已複製 ✓";
-        setTimeout(() => { reportBtn.textContent = "複製回報內容"; }, 1400);
-      } catch {
-        reportBtn.textContent = "請手動截圖";
-      }
-    });
 
     // 防止 iOS Safari 雙指縮放
     document.addEventListener("gesturestart", e => e.preventDefault(), { passive: false });
