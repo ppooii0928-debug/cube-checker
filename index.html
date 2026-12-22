@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>CUBE 方案速查</title>
   <style>
     :root {
@@ -17,6 +17,10 @@
     }
 
     * { box-sizing: border-box; }
+    html, body {
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+    }
     body {
       margin: 0;
       min-height: 100svh;
@@ -1023,6 +1027,10 @@
         reportBtn.textContent = "請手動截圖";
       }
     });
+
+    // 防止 iOS Safari 雙指縮放
+    document.addEventListener("gesturestart", e => e.preventDefault(), { passive: false });
+    document.addEventListener("gesturechange", e => e.preventDefault(), { passive: false });
 
     init();
   </script>
